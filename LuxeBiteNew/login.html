@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="form-container">
+
+  <div class="form-box">
+
+    <h2>Login</h2>
+
+    <form id="loginForm">
+
+      <input type="email" id="email" placeholder="Enter Email">
+
+      <input type="password" id="password" placeholder="Enter Password">
+
+      <button type="submit">Login</button>
+
+    </form>
+
+    <p style="margin-top:20px;text-align:center;">
+      Don't have account?
+      <a href="signup.html" style="color:white;font-weight:bold;">
+        Signup
+      </a>
+    </p>
+
+  </div>
+
+</div>
+
+<footer class="footer">
+
+<h2>LuxeBite</h2>
+
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</div>
+
+<p>Delicious moments, delivered fresh.</p>
+
+</footer>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+
+if(email === "" || password === ""){
+
+alert("Please fill all fields!");
+
+}
+else{
+
+alert("Login Successful!");
+
+window.location.href = "dashboard.html";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

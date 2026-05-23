@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+  <h2>LuxeBite</h2>
+
+</nav>
+
+<section class="cart-page">
+
+  <div class="cart-box">
+
+    <h1>Your Cart</h1>
+
+    <div id="cartItems"></div>
+
+    <h2 id="totalPrice"></h2>
+
+    <button onclick="goCheckout()">
+      Proceed To Payment
+    </button>
+
+  </div>
+
+</section>
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let cartContainer = document.getElementById("cartItems");
+
+let total = 0;
+
+cart.forEach((item, index) => {
+
+  total += item.price;
+
+  cartContainer.innerHTML += `
+
+    <div style="margin-bottom:20px;">
+
+      <h3>${item.name}</h3>
+
+      <p>$${item.price}</p>
+
+      <button onclick="removeItem(${index})">
+        Remove
+      </button>
+
+    </div>
+
+  `;
+});
+
+document.getElementById("totalPrice").innerText =
+"Total: $" + total.toFixed(2);
+
+function removeItem(index){
+
+  cart.splice(index,1);
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  location.reload();
+}
+
+function goCheckout(){
+
+  if(cart.length === 0){
+
+    alert("Cart is empty!");
+
+  } else {
+
+    window.location.href = "checkout.html";
+  }
+}
+
+</script>
+
+</body>
+
+</html>
